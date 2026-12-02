@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajuda | Entre Nós</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <h1>Entre Nós</h1>
+        <p>Um espaço de escuta e acolhimento</p>
+    </header>
+
+    <main class="pagina-ajuda">
+
+        <section class="ajuda-apresentacao">
+            <h2>Você não precisa enfrentar tudo sozinho.</h2>
+
+            <p>
+                Às vezes, conversar com alguém pode tornar um momento difícil
+                um pouco mais leve. Aqui, você pode compartilhar o que sente
+                e encontrar alguém disposto a ouvir.
+            </p>
+        </section>
+
+        <section class="ajuda-secao">
+            <h2>Como o Entre Nós funciona?</h2>
+
+            <div class="ajuda-card">
+                <h3>1. Entre de forma anônima</h3>
+                <p>
+                    Você não precisa informar seu nome ou seus dados pessoais
+                    para participar da conversa.
+                </p>
+            </div>
+
+            <div class="ajuda-card">
+                <h3>2. Encontre alguém para conversar</h3>
+                <p>
+                    O sistema conecta participantes para que possam conversar
+                    e compartilhar experiências.
+                </p>
+            </div>
+
+            <div class="ajuda-card">
+                <h3>3. Converse com respeito</h3>
+                <p>
+                    Cada pessoa tem sua própria história. Escute sem julgar,
+                    respeite os limites e evite comentários ofensivos.
+                </p>
+            </div>
+
+            <div class="ajuda-card">
+                <h3>4. Encerre quando desejar</h3>
+                <p>
+                    Você pode finalizar a conversa quando se sentir confortável.
+                </p>
+            </div>
+        </section>
+
+        <section class="ajuda-secao">
+            <h2>Algumas orientações importantes</h2>
+
+            <ul class="lista-ajuda">
+                <li>Não compartilhe senhas ou informações pessoais.</li>
+                <li>Não envie endereço, telefone ou documentos.</li>
+                <li>Respeite a privacidade da pessoa com quem conversa.</li>
+                <li>Não pressione alguém a contar algo que não deseja.</li>
+                <li>Lembre-se de que você também merece ser ouvido.</li>
+            </ul>
+        </section>
+
+        <section class="ajuda-emergencia">
+            <h2>Precisa de ajuda agora?</h2>
+
+            <p>
+                O Entre Nós é um espaço de apoio entre participantes,
+                mas não substitui o atendimento de profissionais.
+            </p>
+
+            <p>
+                Se você estiver enfrentando sofrimento intenso ou precisar
+                conversar com alguém, pode entrar em contato com o
+                <strong>Centro de Valorização da Vida (CVV)</strong>.
+            </p>
+
+            <div class="cvv-informacoes">
+                <h3>CVV — 188</h3>
+                <p>
+                    Atendimento gratuito, disponível 24 horas por dia.
+                </p>
+
+                <a href="https://www.cvv.org.br/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Acessar o site do CVV
+                </a>
+            </div>
+        </section>
+
+        <a href="{{ url_for('inicio') }}" class="botao-ajuda">
+            Voltar ao início
+        </a>
+
+    </main>
+
+</body>
+</html>

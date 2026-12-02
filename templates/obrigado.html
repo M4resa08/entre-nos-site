@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Obrigado | Entre Nós</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/estilo.css') }}"
+    >
+</head>
+
+<body>
+
+    <header>
+        <h1>Entre Nós</h1>
+        <p>Um espaço de escuta e acolhimento</p>
+    </header>
+
+    <main class="pagina-obrigado">
+
+        <section class="cartao-obrigado">
+
+            <div class="icone-obrigado">
+                🌱
+            </div>
+
+            <h2>Obrigado por participar!</h2>
+
+            <p class="mensagem-obrigado">
+                Sua avaliação foi recebida com carinho.
+                Cada opinião contribui para tornar o Entre Nós
+                um espaço mais acolhedor.
+            </p>
+
+            <div class="mensagem-privacidade">
+                <span>🔒</span>
+
+                <p>
+                    Sua participação é anônima.
+                    Obrigado por confiar no nosso espaço.
+                </p>
+            </div>
+
+            <a
+                href="{{ url_for('inicio') }}"
+                class="botao-voltar-inicio"
+            >
+                Voltar ao início
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

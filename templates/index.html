@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entre Nós</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Entre Nós</h1>
+        <p>Um espaço de escuta, acolhimento e respeito.</p>
+    </header>
+    <section class="aviso">
+        <a href="{{ url_for('ajuda') }}">Ajuda e segurança</a>
+
+        <p>
+             <a href="{{ url_for('sobre') }}">Sobre o projeto</a>
+        </p>
+    </section>
+
+    <main>
+        <section class="apresentacao">
+            <h2>Você não precisa enfrentar tudo sozinho.</h2>
+
+            <p>
+                Aqui, você pode conversar anonimamente com alguém
+                disposto a ouvir.
+            </p>
+        </section>
+
+        <section class="escolha">
+            <h2>Como você deseja participar?</h2>
+
+            <form action="{{ url_for('entrar') }}" method="POST">
+
+                <button type="submit"
+                        name="papel"
+                        value="estudante">
+                    Quero conversar
+                </button>
+
+                <button type="submit"
+                        name="papel"
+                        value="ouvinte">
+                    Quero ouvir alguém
+                </button>
+
+            </form>
+        </section>
+
+        <section class="aviso">
+            <p>
+                Sua privacidade importa.
+                Não informe seu nome, endereço ou dados pessoais
+                durante a conversa.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Entre Nós — Rede Anônima de Apoio Emocional</p>
+    </footer>
+
+</body>
+</html>

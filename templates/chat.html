@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Conversa | Entre Nós</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+
+<body>
+
+    <header class="cabecalho-chat">
+        <h1>Entre Nós</h1>
+
+        <p>
+            Um espaço de acolhimento e escuta
+        </p>
+    </header>
+
+    <main class="container-chat">
+
+        <!-- Informações da conversa -->
+        <section class="informacoes-chat">
+
+            <div>
+                <h2>Conversa anônima</h2>
+
+                <p>
+                    Você está conversando com uma pessoa
+                    de forma anônima.
+                </p>
+            </div>
+
+            <span class="etiqueta-anonima">
+                Anônimo
+            </span>
+
+        </section>
+
+        <!-- Estado da conexão -->
+        <section id="estado" class="estado-conexao">
+            <p>Procurando alguém para conversar...</p>
+        </section>
+
+        <!-- Área principal do chat -->
+        <section id="area-chat" class="area-chat" hidden>
+
+            <div class="titulo-mensagens">
+                <h2>Mensagens</h2>
+
+                <p>
+                    Converse com respeito e acolhimento.
+                </p>
+            </div>
+
+            <!-- As mensagens serão inseridas pelo JavaScript -->
+            <div id="mensagens"></div>
+
+            <!-- Formulário para enviar mensagem -->
+            <form id="form-mensagem" class="form-chat">
+
+                <input
+                    type="text"
+                    id="campo-mensagem"
+                    name="conteudo"
+                    placeholder="Escreva sua mensagem..."
+                    maxlength="1000"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Enviar
+                </button>
+
+            </form>
+
+            <p class="dica-chat">
+                Lembre-se: não compartilhe informações pessoais.
+            </p>
+
+        </section>
+
+        <!-- Aviso de segurança -->
+        <section class="aviso-chat">
+
+            <h2>Um lembrete importante</h2>
+
+            <p>
+                O Entre Nós é um espaço de escuta entre estudantes.
+                Respeite os limites da outra pessoa e não compartilhe
+                informações que possam identificar você.
+            </p>
+
+            <p>
+                Se precisar de apoio emocional, o CVV atende
+                gratuitamente pelo número <strong>188</strong>.
+            </p>
+
+        </section>
+
+        <!-- Encerramento -->
+        <section class="encerrar-chat">
+
+            <p>
+                Você pode encerrar a conversa quando desejar.
+            </p>
+
+            <a href="{{ url_for('encerrar') }}"
+               class="botao-encerrar">
+
+                Encerrar conversa
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Entre Nós — Inovação, acolhimento e respeito.
+        </p>
+    </footer>
+
+    <script
+        src="{{ url_for('static', filename='js/chat.js') }}">
+    </script>
+
+</body>
+</html>

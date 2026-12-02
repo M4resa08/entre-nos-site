@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sobre | Entre Nós</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/estilo.css') }}"
+    >
+</head>
+
+<body>
+
+    <header>
+        <h1>Entre Nós</h1>
+        <p>Um espaço de escuta e acolhimento</p>
+    </header>
+
+    <main class="pagina-sobre">
+
+        <section class="sobre-apresentacao">
+
+            <div class="sobre-icone">
+                🌿
+            </div>
+
+            <h2>Mais do que uma conversa, um espaço de acolhimento.</h2>
+
+            <p>
+                O Entre Nós nasceu com a proposta de criar um ambiente
+                digital onde estudantes possam conversar, compartilhar
+                sentimentos e encontrar alguém disposto a ouvir.
+            </p>
+
+            <p>
+                Acreditamos que uma conversa respeitosa pode fazer
+                diferença e que ninguém precisa enfrentar seus
+                sentimentos em completo silêncio.
+            </p>
+
+        </section>
+
+
+        <section class="sobre-secao">
+
+            <h2>Nosso propósito</h2>
+
+            <p>
+                Promover a escuta, o acolhimento e a conexão entre
+                estudantes, oferecendo um espaço de conversa anônima
+                e respeitosa.
+            </p>
+
+        </section>
+
+
+        <section class="sobre-secao">
+
+            <h2>O que valorizamos</h2>
+
+            <div class="valores-sobre">
+
+                <article class="valor-sobre">
+                    <span>💚</span>
+                    <h3>Acolhimento</h3>
+                    <p>
+                        Ouvir com atenção, respeito e empatia.
+                    </p>
+                </article>
+
+                <article class="valor-sobre">
+                    <span>🔒</span>
+                    <h3>Privacidade</h3>
+                    <p>
+                        Preservar a identidade dos participantes
+                        durante as conversas.
+                    </p>
+                </article>
+
+                <article class="valor-sobre">
+                    <span>🤝</span>
+                    <h3>Respeito</h3>
+                    <p>
+                        Construir relações baseadas na gentileza
+                        e na compreensão.
+                    </p>
+                </article>
+
+                <article class="valor-sobre">
+                    <span>🌱</span>
+                    <h3>Solidariedade</h3>
+                    <p>
+                        Incentivar a ajuda mútua e a escuta
+                        entre estudantes.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <section class="sobre-secao">
+
+            <h2>Um espaço responsável</h2>
+
+            <p>
+                O Entre Nós é um projeto educacional de apoio
+                emocional entre pares. Ele não substitui o atendimento
+                de profissionais de saúde mental.
+            </p>
+
+            <p>
+                Em situações de sofrimento intenso ou emergência,
+                procure ajuda de um adulto de confiança ou de um
+                profissional qualificado.
+            </p>
+
+            <div class="aviso-sobre">
+                <strong>Precisa conversar com alguém?</strong>
+
+                <p>
+                    O Centro de Valorização da Vida (CVV) oferece
+                    apoio emocional gratuito pelo telefone 188,
+                    24 horas por dia.
+                </p>
+            </div>
+
+        </section>
+
+
+        <a
+            href="{{ url_for('inicio') }}"
+            class="botao-voltar-inicio"
+        >
+            Voltar ao início
+        </a>
+
+    </main>
+
+</body>
+</html>

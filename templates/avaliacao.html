@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Avaliação | Entre Nós</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/estilo.css') }}"
+    >
+</head>
+
+<body>
+
+    <header>
+        <h1>Entre Nós</h1>
+        <p>Um espaço de escuta e acolhimento</p>
+    </header>
+
+    <main class="pagina-avaliacao">
+
+        <section class="cartao-avaliacao">
+
+            <div class="icone-avaliacao">
+                🌿
+            </div>
+
+            <h2>Como foi sua experiência?</h2>
+
+            <p class="texto-avaliacao">
+                Sua opinião é importante para tornar o Entre Nós
+                um espaço cada vez mais acolhedor.
+            </p>
+
+            <form action="{{ url_for('encerrar') }}" method="POST">
+
+                <div class="campo-nota">
+
+                    <label>
+                        Como você avalia esta conversa?
+                    </label>
+
+                    <div class="estrelas">
+
+                        <input
+                            type="radio"
+                            id="estrela5"
+                            name="nota"
+                            value="5"
+                            required
+                        >
+                        <label for="estrela5" title="Excelente">★</label>
+
+                        <input
+                            type="radio"
+                            id="estrela4"
+                            name="nota"
+                            value="4"
+                        >
+                        <label for="estrela4" title="Muito boa">★</label>
+
+                        <input
+                            type="radio"
+                            id="estrela3"
+                            name="nota"
+                            value="3"
+                        >
+                        <label for="estrela3" title="Boa">★</label>
+
+                        <input
+                            type="radio"
+                            id="estrela2"
+                            name="nota"
+                            value="2"
+                        >
+                        <label for="estrela2" title="Regular">★</label>
+
+                        <input
+                            type="radio"
+                            id="estrela1"
+                            name="nota"
+                            value="1"
+                        >
+                        <label for="estrela1" title="Precisa melhorar">★</label>
+
+                    </div>
+
+                    <p class="legenda-estrelas">
+                        De 1 a 5 estrelas
+                    </p>
+
+                </div>
+
+                <div class="campo-comentario">
+
+                    <label for="comentario">
+                        Deseja deixar um comentário?
+                    </label>
+
+                    <textarea
+                        id="comentario"
+                        name="comentario"
+                        placeholder="Conte como foi sua experiência..."
+                        maxlength="500"
+                        rows="5"
+                    ></textarea>
+
+                    <small>
+                        Seu comentário é opcional e anônimo.
+                    </small>
+
+                </div>
+
+                <button type="submit" class="botao-avaliacao">
+                    Enviar avaliação
+                </button>
+
+            </form>
+
+            <a
+                href="{{ url_for('inicio') }}"
+                class="link-voltar"
+            >
+                Voltar ao início
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
