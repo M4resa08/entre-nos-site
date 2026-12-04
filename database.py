@@ -1,12 +1,22 @@
 
 import sqlite3
+import os
 from pathlib import Path
 
 # Caminho do banco de dados
-CAMINHO_BANCO = Path(__file__).parent / "entre_nos.db"
+# Permite configurar o caminho no Render
+CAMINHO_BANCO = Path(
+    os.getenv(
+        "DATABASE_PATH",
+        str(Path(__file__).parent / "entre_nos.db")
+    )
+)
 
 
 def conectar():
+    # Cria a pasta caso ainda não exista
+    CAMINHO_BANCO.parent.mkdir(parents=True, exist_ok=True)
+
     conexao = sqlite3.connect(CAMINHO_BANCO)
     conexao.row_factory = sqlite3.Row
 

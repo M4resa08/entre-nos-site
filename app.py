@@ -1,4 +1,7 @@
 
+import os
+import secrets
+
 from flask import (
     Flask,
     render_template,
@@ -10,13 +13,22 @@ from flask import (
 )
 
 from database import conectar, criar_tabelas
-import secrets
 
+
+# ==========================================
+# CONFIGURAÇÃO DA APLICAÇÃO
+# ==========================================
 
 app = Flask(__name__)
 
 # Chave de segurança da sessão
-app.secret_key = secrets.token_hex(32)
+app.secret_key = os.environ.get("SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("Configure a variável SECRET_KEY.")
+
+# Cria as tabelas caso ainda não existam
+criar_tabelas()
 
 
 # ==========================================
@@ -30,7 +42,6 @@ PALAVRAS_OFENSIVAS = [
     "cala a boca",
     "vou te humilhar"
 ]
-
 
 TERMOS_DE_ALERTA = [
     "quero me matar",
@@ -253,10 +264,7 @@ def mensagens():
             "erro": "Esta conversa foi encerrada"
         }), 400
 
-    # --------------------------------------
     # ENVIO DE MENSAGEM
-    # --------------------------------------
-
     if request.method == "POST":
         dados = request.get_json(silent=True) or {}
 
@@ -276,7 +284,6 @@ def mensagens():
                 "erro": "Mensagem muito longa"
             }), 400
 
-        # Verifica a mensagem antes de salvar
         resultado_moderacao = verificar_moderacao(conteudo)
 
         # Bloqueia mensagens ofensivas
@@ -320,10 +327,7 @@ def mensagens():
             "alerta": alerta
         })
 
-    # --------------------------------------
     # RECEBIMENTO DE MENSAGENS
-    # --------------------------------------
-
     mensagens_salvas = conexao.execute("""
         SELECT id, participante_id, conteudo, enviada_em
         FROM mensagens
@@ -444,6 +448,7 @@ def denunciar():
         "mensagem": "Denúncia registrada. Obrigado por ajudar a manter este espaço respeitoso."
     })
 
+
 # ==========================================
 # AVALIAÇÃO E ENCERRAMENTO
 # ==========================================
@@ -529,5 +534,4 @@ def sobre():
 # ==========================================
 
 if __name__ == "__main__":
-    criar_tabelas()
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(debug=True)
